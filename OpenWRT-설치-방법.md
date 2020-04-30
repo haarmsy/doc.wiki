@@ -12,3 +12,14 @@
 
    . git clone
       git clone https://git.openwrt.org/openwrt/openwrt.git/ openwrt
+
+3. 컴파일
+   . openwrt 최상위 디렉토리에서 "make menuconfig" 입력
+   . [make menuconfig]
+          Target System => Broadcom BCM27xxxx
+          Subtarget => BCM2710
+          Target Profile => Raspberry Pi 3B/3B+
+
+
+
+       
