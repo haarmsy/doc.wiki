@@ -2,6 +2,21 @@
   . OS : Ubuntu 20.04 LTS
        https://ubuntu.com/
   - UBuntu에서 네트워크 변경 하는 방법
+    => sudo vi /etc/netplan/01-network-manager-all.yaml 파일 수정 수 sudo netplan apply
+     [파일내용]
+     [  
+network:
+  version: 2
+  renderer: NetworkManager
+  ethernets:
+     enp0s3:
+       dhcp6: no
+       addresses: [192.168.0.201/24]
+       gateway4: 192.168.0.1
+       nameservers:
+            addresses: [8.8.8.8]
+}
+
 
 2. OpenWRT 소스 받기
    . 컴파일 필요 rpm
@@ -16,9 +31,11 @@
 3. 컴파일
    . openwrt 최상위 디렉토리에서 "make menuconfig" 입력
    . [make menuconfig]
-          Target System => Broadcom BCM27xxxx
-          Subtarget => BCM2710
-          Target Profile => Raspberry Pi 3B/3B+
+          Target System => Broadcom BCM27xxx
+          Subtarget => BCM2710 64bit
+          Target Profile => Raspberry Pi 3B/3B+/3CM
+        => SAVE 선택 후 종료
+   . make V=99
 
 
 
